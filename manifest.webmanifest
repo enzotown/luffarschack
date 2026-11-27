@@ -1,0 +1,14 @@
+{
+  "name": "Luffarschack — tre i rad med Kotten",
+  "short_name": "Luffarschack",
+  "description": "Tre i rad mot Kotten i den pixliga skogen. Spel för barn 4–7 år.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#2f6b46",
+  "theme_color": "#2f6b46",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
