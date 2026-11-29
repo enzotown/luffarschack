@@ -379,7 +379,9 @@ function cellCenter(i) {
 }
 
 function drawTop() {
-  const pad = 16;
+  /* Kottens hörn (80×80 uppe till vänster) ska vara tomt: stjärnan och budskapet
+     börjar därför till höger om rutan i stället för vid kanten. */
+  const pad = 84;
   // stjärnor
   const n = state.stars;
   ctx.fillStyle = COL.cream;
@@ -390,17 +392,23 @@ function drawTop() {
   ctx.fillStyle = '#20351f';
   ctx.fillText(String(n), pad + 38, lay.topBar * 0.5 + 1);
 
-  // budskap
+  // budskap – håll vänsterkanten utanför hörnet och krymp texten om den inte ryms
   ctx.textAlign = 'center';
-  const fs = Math.round(Math.min(W, H) * 0.032 + 11);
+  let fs = Math.round(Math.min(W, H) * 0.032 + 11);
   ctx.font = `700 ${fs}px ui-rounded, "Trebuchet MS", system-ui, sans-serif`;
   const text = state.msg;
-  const tw = ctx.measureText(text).width;
-  const bxw = Math.min(tw + 34, W - 40), bxx = (W - bxw) / 2, bxy = lay.topBar * 0.5 - fs * 1.15, bxh = fs * 2.1;
+  let tw = ctx.measureText(text).width;
+  const maxW = Math.min(W - 40, W - 16 - (pad + 60));
+  while (tw + 34 > maxW && fs > 13) {
+    fs--;
+    ctx.font = `700 ${fs}px ui-rounded, "Trebuchet MS", system-ui, sans-serif`;
+    tw = ctx.measureText(text).width;
+  }
+  const bxw = Math.min(tw + 34, maxW), bxx = Math.max(pad + 60, (W - bxw) / 2), bxy = lay.topBar * 0.5 - fs * 1.15, bxh = fs * 2.1;
   ctx.fillStyle = 'rgba(253,246,230,.92)';
   roundRect(bxx, bxy, bxw, bxh, bxh / 2); ctx.fill();
   ctx.fillStyle = COL.ink;
-  ctx.fillText(text, W / 2, lay.topBar * 0.5 + 1);
+  ctx.fillText(text, bxx + bxw / 2, lay.topBar * 0.5 + 1);
 }
 
 function starPath(cx, cy, r) {
@@ -450,6 +458,9 @@ function drawButton() {
 }
 
 function drawParts(dt) {
+  /* partiklarna hålls utanför Kottens hörn (80×80 uppe till vänster) */
+  ctx.save();
+  ctx.beginPath(); ctx.rect(84, 0, Math.max(0, W - 84), H); ctx.clip();
   for (let i = parts.length - 1; i >= 0; i--) {
     const p = parts[i];
     p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 0.55;
@@ -459,6 +470,7 @@ function drawParts(dt) {
     ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
   }
   ctx.globalAlpha = 1;
+  ctx.restore();
 }
 
 /* ---------------- loop ---------------- */
