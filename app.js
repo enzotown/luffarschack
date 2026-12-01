@@ -32,6 +32,11 @@ let state = {
   spotlight: -1
 };
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 /* ---------------- liten pixelhjälp ---------------- */
 function rect(x, y, w, h, col) { ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), Math.ceil(w), Math.ceil(h)); }
 function px(x, y, s, col) { rect(x, y, s, s, col); }
@@ -212,6 +217,7 @@ function kottenTurn() {
 function finish(w) {
   state.win = w;
   state.locked = true;
+  skolKlar(w.who === 'child' ? 100 : 0);
   if (w.who === 'child') {
     state.stars++;
     state.mood = 'happy';
@@ -231,6 +237,7 @@ function finish(w) {
 
 function draw() { // oavgjort — ingen förlust
   state.locked = true; state.mood = 'happy'; state.msg = 'Lika! Bra spelat.';
+  skolKlar(50);
   sfx.same(); say('Lika! Bra spelat.');
   burst();
 }
@@ -248,6 +255,7 @@ function burst() {
 }
 
 function newRound() {
+  skolStart();
   state.board = new Array(9).fill('');
   state.win = null; state.pop = []; state.locked = false; state.turn = 'child';
   state.mood = 'calm'; state.msg = 'Din tur'; state.last = -1;
@@ -526,4 +534,5 @@ window.__luff = {
 
 loadStars();
 resize();
+skolStart();
 requestAnimationFrame(frame);
