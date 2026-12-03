@@ -1,4 +1,4 @@
-const CACHE = 'kotten-luffarschack-v4';
+const CACHE = 'kotten-luffarschack-v5';
 const ASSETS = ["sma-ljud.js", "app.js", "icon-180.png", "icon-512.png", "index.html", "kotten.js", "manifest.webmanifest"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
