@@ -144,7 +144,7 @@ function resize() {
     bx: Math.round(bx), by: Math.round(by),
     cell: side / 3,
     topBar, bottomBar, pad,
-    restart: { x: W / 2 - Math.min(150, W * 0.34) / 1, y: H - bottomBar + 8, w: Math.min(300, W * 0.62), h: Math.min(64, bottomBar * 0.56) },
+    restart: { x: W / 2 - Math.min(150, W * 0.34) / 1, y: Math.max(Math.round(by + side) + 8, Math.min(H - bottomBar + 8, H - Math.min(64, bottomBar * 0.56) - 56)), w: Math.min(300, W * 0.62), h: Math.min(64, bottomBar * 0.56) },   /* fri från röstkrediten */
     mascot: portrait
       ? { x: W * 0.5, y: H - bottomBar - Math.min(H * 0.06, 60), w: Math.min(side * 0.5, 150) }
       : { x: W - Math.min(W * 0.16, 140), y: H - bottomBar - Math.min(H * 0.08, 70), w: Math.min(W * 0.20, 170) }

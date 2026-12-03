@@ -31,7 +31,9 @@
   .rostkredit a { color:inherit; }
   /* röstkrediten är finstilt: den tar inga tryck från spelet */
   .rostkredit { pointer-events:none; } .rostkredit a { pointer-events:auto; }
-  @media (max-width:520px){ .rostkredit { font-size:10px; max-width:52vw; } }
+  /* telefon: krediten får hela bredden (två korta rader) så den går fri från IGEN-knappen */
+  @media (max-width:520px){ .rostkredit { font-size:10px; max-width:calc(100vw - 16px); } }
+  @media (max-height:500px) and (min-width:521px){ .rostkredit { max-width:calc(50vw - 168px); } }   /* liggande telefon: bredvid IGEN, inte över */
 </style>
 <script src="https://www.skolappar.com/kotten.js" defer></script>
 </head>
